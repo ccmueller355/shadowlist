@@ -762,7 +762,7 @@ export function ListDetailScreen({ route, navigation }: Props) {
                   message={tr('general.emptyListMessage')}
                   icon="cart-outline"
                 />
-              ) : null
+              ) : undefined
             }
           />
         </View>

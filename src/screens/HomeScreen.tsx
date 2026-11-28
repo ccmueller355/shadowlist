@@ -51,7 +51,7 @@ export function HomeScreen({ navigation }: Props) {
   const [showNewListInput, setShowNewListInput] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [newListName, setNewListName] = useState('');
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const handleCreateList = () => {
     const name = newListName.trim();

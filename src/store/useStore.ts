@@ -1,7 +1,14 @@
 // ─── [ NEURAL DECK v4.6 $ AI::GENERATED ] ───
 import { create } from 'zustand';
-import { InteractionManager } from 'react-native';
 import { ShoppingList, ShoppingItem, AppSettings, NewItemParams, AppLang, DietId, FoodType, BackupImportMode } from '../types';
+
+function scheduleSave(fn: () => void): void {
+  if (typeof globalThis.requestIdleCallback === 'function') {
+    globalThis.requestIdleCallback(fn);
+  } else {
+    setTimeout(fn, 0);
+  }
+}
 import { runMigrations, loadAllData, saveLists, saveItems, saveSettings, clearAllData, exportAllData, importAllData } from '../storage/asyncStorage';
 import { generateId } from '../utils/uuid';
 import { getDemoData } from '../constants/demoData';
@@ -173,7 +180,7 @@ export const useStore = create<ShoppingState>((set, get) => ({
       return { ...i, purchased: newPurchased, order: newOrder, updatedAt: now };
     });
     set({ items });
-    InteractionManager.runAfterInteractions(() => saveItems(items));
+    scheduleSave(() => saveItems(items));
   },
 
   moveToShop: (id: string) => {
@@ -191,7 +198,7 @@ export const useStore = create<ShoppingState>((set, get) => ({
       };
     });
     set({ items });
-    InteractionManager.runAfterInteractions(() => saveItems(items));
+    scheduleSave(() => saveItems(items));
   },
 
   reorderItems: (listId: string, orderedIds: string[]) => {
