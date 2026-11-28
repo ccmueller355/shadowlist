@@ -1,6 +1,6 @@
 {
   "name": "shadowlist",
-  "version": "0.19.16",
+  "version": "0.19.17",
   "license": "MIT",
   "main": "index.ts",
   "dependencies": {
@@ -10,7 +10,7 @@
     "@react-navigation/native-stack": "^7.21.1",
     "@types/react": "~19.2.14",
     "babel-preset-expo": "^57.0.12",
-    "expo": "~57.0.33",
+    "expo": "~57.0.34",
     "expo-camera": "~57.0.6",
     "expo-dev-client": "~57.0.21",
     "expo-document-picker": "~57.0.3",
