@@ -103,7 +103,7 @@ export function SettingsModal({
         if (!file.exists) {
           file.create({ overwrite: true });
         }
-        file.write(jsonString);
+        await file.write(jsonString);
         const canShare = await Sharing.isAvailableAsync();
         if (!canShare) {
           throw new Error('File sharing is not available on this device');
@@ -131,7 +131,7 @@ export function SettingsModal({
                 try {
                   const dir = await Directory.pickDirectoryAsync();
                   const file = dir.createFile(fileName, 'application/json');
-                  file.write(jsonString);
+                  await file.write(jsonString);
                   Toast.show({
                     type: 'success',
                     text1: tr('settings.backup.savedToFolder'),

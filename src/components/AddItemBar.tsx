@@ -47,7 +47,7 @@ export function AddItemBar({
 }: Props) {
   const { t: tr } = useTranslation();
   const cyberpunkTheme = useAppTheme();
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const [text, setText] = useState('');
   const [suggestions, setSuggestions] = useState<ShoppingItem[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);

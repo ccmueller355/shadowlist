@@ -34,7 +34,7 @@ function ItemRowComponent({
   const isBought = item.purchased;
   const [editingQualifier, setEditingQualifier] = useState(false);
   const [qualifierDraft, setQualifierDraft] = useState('');
-  const qualifierRef = useRef<TextInput>(null);
+  const qualifierRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const handlePress = () => {
     if (isBought) {

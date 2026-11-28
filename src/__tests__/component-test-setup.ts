@@ -51,7 +51,7 @@ jest.mock('react-native-toast-message', () => ({
 
 // Mock expo-file-system
 jest.mock('expo-file-system', () => {
-  const mockWrite = jest.fn();
+  const mockWrite = jest.fn(() => Promise.resolve());
   const mockText = jest.fn(() => Promise.resolve('{}'));
   const mockCreate = jest.fn();
   class MockFile {
