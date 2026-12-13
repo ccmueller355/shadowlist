@@ -5,7 +5,7 @@ updates:
     schedule:
       interval: "weekly"
     ignore:
-      # Expo SDK 57 locked packages (managed via npx expo install --fix)
+      # Expo SDK 58 locked packages (managed via npx expo install --fix)
       - dependency-name: "expo"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "expo-*"
