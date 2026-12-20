@@ -1,3 +1,16 @@
+## v1.0.1 — 2026-12-20
+
+### Changed
+- Consolidated Dependabot updates:
+  - Bumped `vue` to `^3.5.47` (#182).
+  - Bumped `@react-navigation/native` to `^7.5.3` (#183).
+  - Bumped `@react-navigation/native-stack` to `^7.21.2` (#184).
+  - Bumped `@babel/core` to `^7.29.20` (#185).
+- Aligned Expo SDK 58 patch releases required by `expo-doctor`:
+  - Bumped `expo` to `~58.1.4`.
+  - Bumped `react-native-worklets` to `0.13.3`.
+  - Bumped `jest-expo` to `~58.0.17`.
+
 ## v0.19.16 — 2026-11-21
 
 ### Added
